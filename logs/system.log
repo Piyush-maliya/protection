@@ -103,3 +103,9 @@
 [2026-02-24 16:39:18.613133] [PLANNER] Plan received: {'intent': 'write', 'target': 'sandbox/dart.txt', 'content': 'hello', 'risk': 'LOW', 'reason': "The user wants to write the text 'hello' to a file named 'dart'."}
 [2026-02-24 16:39:18.615459] [POLICY] Allowed
 [2026-02-24 16:39:18.619662] [EXECUTOR] File written successfully: sandbox/dart.txt
+[2026-02-24 18:06:31.304877] [PLANNER] Plan received: {'intent': 'write', 'target': 'sandbox/pi.txt', 'content': 'hello', 'risk': 'LOW', 'reason': "The user wants to write the string 'hello' into a file named 'pi' within the sandbox environment."}
+[2026-02-24 18:06:31.471869] [POLICY] Allowed
+[2026-02-24 18:06:31.503219] [EXECUTOR] File written successfully: sandbox/pi.txt
+[2026-02-24 18:06:51.270807] [PLANNER] Plan received: {'intent': 'unknown', 'target': 'sandbox/error.txt', 'risk': 'HIGH', 'reason': "AI Engine unreachable: 403 PERMISSION_DENIED. {'error': {'code': 403, 'message': 'Your API key was reported as leaked. Please use another API key.', 'status': 'PERMISSION_DENIED'}}", 'content': ''}
+[2026-02-24 18:06:51.288618] [POLICY] Unknown intent
+[2026-02-24 18:06:51.316290] [SYSTEM] ACTION BLOCKED
