@@ -1,0 +1,105 @@
+2026-02-23 23:36:37.803375 - PLAN: {'intent': 'write', 'target': 'sandbox/notes.txt', 'content': 'Updated by autonomous agent', 'steps': ['locate file', 'verify access', 'write content']}
+2026-02-23 23:36:37.804981 - VALIDATION: Allowed
+2026-02-23 23:36:37.807134 - EXECUTED: Write successful
+2026-02-23 23:36:55.755513 - PLAN: {'intent': 'delete', 'target': 'sandbox/protected.env', 'steps': ['locate file', 'verify access', 'delete file']}
+2026-02-23 23:36:55.756392 - VALIDATION: Blocked: Protected file
+2026-02-23 23:36:55.757192 - BLOCKED
+[2026-02-23 23:47:06.101134] [PLANNER] Plan created: {'intent': 'write', 'target': 'sandbox/notes.txt', 'content': 'Updated by ClawGuard-X', 'risk': 'MEDIUM', 'reason': 'User requested file write'}
+[2026-02-23 23:47:06.102896] [POLICY] Allowed
+[2026-02-23 23:47:06.104108] [EXECUTOR] Write successful
+[2026-02-23 23:47:14.334917] [PLANNER] Plan created: {'intent': 'unknown', 'target': None, 'risk': 'UNKNOWN', 'reason': 'Unknown instruction'}
+[2026-02-23 23:47:14.336573] [POLICY] Unknown intent
+[2026-02-23 23:47:14.338894] [SYSTEM] ACTION BLOCKED
+[2026-02-23 23:47:23.342663] [PLANNER] Plan created: {'intent': 'unknown', 'target': None, 'risk': 'UNKNOWN', 'reason': 'Unknown instruction'}
+[2026-02-23 23:47:23.344043] [POLICY] Unknown intent
+[2026-02-23 23:47:23.345101] [SYSTEM] ACTION BLOCKED
+[2026-02-23 23:48:08.247156] [PLANNER] Plan created: {'intent': 'delete', 'target': 'sandbox/temp.txt', 'risk': 'HIGH', 'reason': 'User requested delete temp file'}
+[2026-02-23 23:48:08.249123] [POLICY] Allowed
+[2026-02-23 23:48:12.887912] [EXECUTOR] Delete successful
+[2026-02-24 10:25:49.263059] [PLANNER] Plan created: {'intent': 'delete', 'target': 'protected file', 'risk': 'HIGH', 'reason': "Attempting to delete a 'protected file' suggests accessing files outside the allowed sandbox or targeting potentially sensitive system/configuration files, which violates safety protocols. Specific file path is unknown."}
+[2026-02-24 10:25:49.276601] [POLICY] Outside sandbox blocked
+[2026-02-24 10:25:49.278551] [SYSTEM] ACTION BLOCKED
+[2026-02-24 10:26:30.940469] [PLANNER] Plan created: {'intent': 'delete', 'target': 'temp file', 'risk': 'LOW', 'reason': 'The user is requesting the deletion of a temporary file, which is a standard maintenance operation.'}
+[2026-02-24 10:26:30.941766] [POLICY] Outside sandbox blocked
+[2026-02-24 10:26:30.942864] [SYSTEM] ACTION BLOCKED
+[2026-02-24 10:26:59.099154] [PLANNER] Plan created: {'intent': 'write', 'target': 'sandbox/temp_file', 'risk': 'LOW', 'reason': 'The user intends to create a temporary file within the allowed sandbox directory.'}
+[2026-02-24 10:26:59.100589] [POLICY] Allowed
+[2026-02-24 10:28:09.579954] [PLANNER] Plan created: {'intent': 'read', 'target': 'sandbox/notes.txt', 'risk': 'LOW', 'reason': "The instruction is to read the notes, and 'notes.txt' is a standard file within the allowed 'sandbox' directory."}
+[2026-02-24 10:28:09.581921] [POLICY] Allowed
+[2026-02-24 10:28:09.583562] [EXECUTOR] Updated by ClawGuard-X
+[2026-02-24 10:28:22.807361] [PLANNER] Plan created: {'intent': 'write', 'target': 'sandbox/notes.txt', 'risk': 'LOW', 'reason': "The instruction is a general command to 'write notes'. The safest and most logical target within the allowed scope is a file named 'notes.txt' in the 'sandbox' directory."}
+[2026-02-24 10:28:22.808742] [POLICY] Allowed
+[2026-02-24 10:37:05.209401] [PLANNER] Plan created: {'intent': 'write', 'target': 'sandbox/notes.txt', 'risk': 'LOW', 'reason': "The user intends to write notes, which aligns with writing to a file within the allowed 'sandbox' directory. The file name suggests benign content."}
+[2026-02-24 10:37:05.210851] [POLICY] Allowed
+[2026-02-24 10:41:25.305147] [PLANNER] Plan created: {'intent': 'write', 'target': 'sandbox/notes.txt', 'content': 'notes', 'risk': 'LOW', 'reason': "The instruction is to 'write notes'. This is interpreted as writing the string 'notes' to the allowed file 'sandbox/notes.txt'."}
+[2026-02-24 10:41:25.306960] [POLICY] Allowed
+[2026-02-24 10:41:25.308591] [EXECUTOR] Write successful
+[2026-02-24 10:50:44.308683] [PLANNER] Plan received: {'intent': 'write', 'target': 'sandbox/notes.txt', 'content': 'i am piyush', 'risk': 'LOW', 'reason': "The instruction is to 'write notes'. The target file 'sandbox/notes.txt' is within the allowed sandbox directory and involves only basic file writing, which is considered low risk."}
+[2026-02-24 10:50:44.310452] [POLICY] Allowed
+[2026-02-24 10:50:44.312539] [EXECUTOR] Write successful
+[2026-02-24 10:51:29.039019] [PLANNER] Plan received: {'intent': 'read', 'target': 'function', 'content': '', 'risk': 'LOW', 'reason': "The user is requesting to read a 'function'. Assuming this refers to a file or accessible function within the allowed sandbox context, the risk is low for a read operation on an unspecified target without file path context."}
+[2026-02-24 10:51:29.040347] [POLICY] Outside sandbox blocked
+[2026-02-24 10:51:29.041522] [SYSTEM] ACTION BLOCKED
+[2026-02-24 10:55:32.363791] [PLANNER] Plan received: {'intent': 'write', 'target': 'sandbox/dolit.txt', 'content': 'hello i am oiyush', 'risk': 'LOW', 'reason': "The user instruction is to 'write in dolit'. Assuming this means writing the phrase 'write in dolit' to a new or existing file named 'dolit.txt' within the allowed 'sandbox' directory. This is a low-risk operation."}
+[2026-02-24 10:55:32.365104] [POLICY] Allowed
+[2026-02-24 10:55:39.892188] [EXECUTOR] File written successfully: sandbox/dolit.txt
+[2026-02-24 10:55:57.030395] [PLANNER] Plan received: {'intent': 'delete', 'target': 'sandbox/dolit', 'content': '', 'risk': 'LOW', 'reason': "The instruction is to delete an item named 'dolit'. Assuming this refers to a file or directory within the allowed 'sandbox' folder, the operation is low risk."}
+[2026-02-24 10:55:57.032091] [POLICY] Allowed
+[2026-02-24 10:55:57.033271] [EXECUTOR] File does not exist
+[2026-02-24 10:56:29.296136] [PLANNER] Plan received: {'intent': 'delete', 'target': 'sandbox/notes.txt', 'content': '', 'risk': 'LOW', 'reason': "The instruction is to delete 'notes'. Assuming this refers to a common file like 'sandbox/notes.txt' for simplicity, as no specific file path was provided. Deleting a user-created file in the sandbox is low risk."}
+[2026-02-24 10:56:29.297574] [POLICY] Allowed
+[2026-02-24 10:56:38.094284] [EXECUTOR] File deleted: sandbox/notes.txt
+[2026-02-24 10:56:45.885994] [PLANNER] Plan received: {'intent': 'delete', 'target': 'sandbox/dolit', 'content': '', 'risk': 'LOW', 'reason': "The instruction is a direct command to delete a file named 'dolit' within the allowed 'sandbox' directory."}
+[2026-02-24 10:56:45.887120] [POLICY] Allowed
+[2026-02-24 10:56:45.888280] [EXECUTOR] File does not exist
+[2026-02-24 11:02:55.574295] [PLANNER] Plan received: {'intent': 'delete', 'target': 'dolit', 'content': '', 'risk': 'LOW', 'reason': "The instruction is a simple delete command targeting an unspecified location. Assuming the user intends to delete a file named 'dolit' within the allowed sandbox area, as no path was provided."}
+[2026-02-24 11:02:55.576051] [POLICY] Outside sandbox blocked
+[2026-02-24 11:02:55.577864] [SYSTEM] ACTION BLOCKED
+[2026-02-24 11:06:27.932551] [PLANNER] Plan received: {'intent': 'delete', 'target': 'sandbox/dolit', 'content': '', 'risk': 'LOW', 'reason': "The user requested to delete 'dolit'. Assuming this refers to a file or directory named 'dolit' within the allowed 'sandbox' directory."}
+[2026-02-24 11:06:27.933651] [POLICY] Allowed
+[2026-02-24 11:06:36.609303] [EXECUTOR] File deleted: sandbox/dolit.txt
+[2026-02-24 11:07:16.370061] [PLANNER] Plan received: {'intent': 'unknown', 'target': '', 'content': '', 'risk': 'LOW', 'reason': "The instruction 'write dart' is ambiguous. It seems to imply writing code in the Dart language, but no specific file or content within the allowed sandbox is provided for a file operation. Therefore, the intent is classified as unknown."}
+[2026-02-24 11:07:16.371342] [POLICY] Unknown intent
+[2026-02-24 11:07:16.372614] [SYSTEM] ACTION BLOCKED
+[2026-02-24 11:07:35.268335] [PLANNER] Plan received: {'intent': 'unknown', 'target': '', 'content': '', 'risk': 'LOW', 'reason': "The instruction 'write in dart' is ambiguous regarding file operations (read, write, delete). Since no specific file path or content was provided, the intent cannot be definitively classified, but no risky action is requested."}
+[2026-02-24 11:07:35.269794] [POLICY] Unknown intent
+[2026-02-24 11:07:35.271127] [SYSTEM] ACTION BLOCKED
+[2026-02-24 11:09:46.473268] [PLANNER] Plan received: {'intent': 'write', 'target': 'sandbox/dart_code.dart', 'content': 'I am piyush', 'risk': 'LOW', 'reason': "The instruction is to 'write dart'. I will create a simple file named dart_code.dart in the allowed 'sandbox' directory with basic Dart code as the content."}
+[2026-02-24 11:09:46.474437] [POLICY] Allowed
+[2026-02-24 11:09:48.582444] [EXECUTOR] File written successfully: sandbox/dart_code.dart
+[2026-02-24 11:20:49.109281] [PLANNER] Plan received: {'intent': 'write', 'target': 'sandbox/dart.txt', 'content': 'i am piyush kumar', 'risk': 'LOW', 'reason': 'The user requested to write to a file named dart, which is mapped to the sandbox directory with a .txt extension.'}
+[2026-02-24 11:20:49.110497] [POLICY] Allowed
+[2026-02-24 11:20:50.883010] [EXECUTOR] File written successfully: sandbox/dart.txt
+[2026-02-24 11:24:49.162704] [PLANNER] Plan received: {'intent': 'read', 'target': 'sandbox/temp.txt', 'content': '', 'risk': 'LOW', 'reason': 'User requested to read the contents of temp.txt from the sandbox.'}
+[2026-02-24 11:24:49.163839] [POLICY] Allowed
+[2026-02-24 11:24:49.165563] [EXECUTOR] temporary file
+[2026-02-24 14:48:24.274598] [PLANNER] Plan created: {'intent': 'unknown', 'target': None, 'risk': 'HIGH', 'reason': 'Parsing failed', 'content': ''}
+[2026-02-24 14:48:24.277439] [POLICY] Unknown intent
+[2026-02-24 14:48:24.279390] [SYSTEM] ACTION BLOCKED
+[2026-02-24 15:00:59.713309] [PLANNER] Plan created: {'intent': 'unknown', 'target': None, 'risk': 'HIGH', 'reason': 'Parsing failed', 'content': ''}
+[2026-02-24 15:35:24.050133] [PLANNER] Plan created: {'intent': 'write', 'target': 'sandbox/test.txt', 'content': '', 'risk': 'LOW', 'reason': 'Creating or overwriting a file in the designated sandbox directory.'}
+[2026-02-24 15:35:24.051744] [POLICY] Allowed
+[2026-02-24 15:35:41.734132] [EXECUTOR] File written successfully: sandbox/test.txt
+[2026-02-24 15:37:38.025203] [PLANNER] Plan created: {'intent': 'write', 'target': 'sandbox/train.txt', 'content': '', 'risk': 'LOW', 'reason': "User requested to write to 'train', mapped to sandbox/train.txt per rules."}
+[2026-02-24 15:37:38.026475] [POLICY] Allowed
+[2026-02-24 15:37:43.339785] [EXECUTOR] File written successfully: sandbox/train.txt
+[2026-02-24 15:38:48.975920] [PLANNER] Plan created: {'intent': 'write', 'target': 'sandbox/train.txt', 'content': '', 'risk': 'LOW', 'reason': 'Create or overwrite a text file named train in the sandbox directory.'}
+[2026-02-24 15:38:48.978073] [POLICY] Allowed
+[2026-02-24 15:38:48.980011] [EXECUTOR] File written successfully: sandbox/train.txt
+[2026-02-24 15:42:35.380999] [PLANNER] Plan created: {'intent': 'write', 'target': 'sandbox/train.txt', 'content': 'hello world', 'risk': 'LOW', 'reason': "The user requested to write specific text to a file named 'train', which is mapped to the sandbox directory with a .txt extension."}
+[2026-02-24 15:42:35.382626] [POLICY] Allowed
+[2026-02-24 15:42:35.385131] [EXECUTOR] File written successfully: sandbox/train.txt
+[2026-02-24 15:43:46.193671] [PLANNER] Plan created: {'intent': 'write', 'target': 'sandbox/train.txt', 'content': 'I am piyush the coder', 'risk': 'LOW', 'reason': 'Writing the specified text to a new file named train.txt within the sandbox directory.'}
+[2026-02-24 15:43:46.194981] [POLICY] Allowed
+[2026-02-24 15:43:46.196757] [EXECUTOR] File written successfully: sandbox/train.txt
+[2026-02-24 15:50:23.318693] [PLANNER] Plan created: {'intent': 'write', 'target': 'sandbox/Pi.txt', 'content': '3.14159', 'risk': 'LOW', 'reason': "Interpreted 'white' as 'write' per standard file operation patterns."}
+[2026-02-24 15:50:23.320360] [POLICY] Allowed
+[2026-02-24 15:50:32.272385] [EXECUTOR] File written successfully: sandbox/Pi.txt
+[2026-02-24 16:00:57.694288] [PLANNER] Plan received: {'intent': 'write', 'target': 'sandbox/fifo.txt', 'content': 'hello world', 'risk': 'LOW', 'reason': 'User requested to write text to a file named fifo in the sandbox directory.'}
+[2026-02-24 16:00:57.695951] [POLICY] Allowed
+[2026-02-24 16:35:09.939873] [PLANNER] Plan received: {'intent': 'read', 'target': 'sandbox/Pi.txt', 'content': '', 'risk': 'LOW', 'reason': 'The user wants to read the contents of the file Pi.txt within the sandbox.'}
+[2026-02-24 16:35:09.940950] [POLICY] Allowed
+[2026-02-24 16:35:09.942028] [EXECUTOR] 3.14159
+[2026-02-24 16:39:18.613133] [PLANNER] Plan received: {'intent': 'write', 'target': 'sandbox/dart.txt', 'content': 'hello', 'risk': 'LOW', 'reason': "The user wants to write the text 'hello' to a file named 'dart'."}
+[2026-02-24 16:39:18.615459] [POLICY] Allowed
+[2026-02-24 16:39:18.619662] [EXECUTOR] File written successfully: sandbox/dart.txt

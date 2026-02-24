@@ -1,0 +1,9 @@
+2026-02-23 23:27:01.530211 - PLAN: {'intent': 'read', 'target': 'sandbox/test.txt'}
+2026-02-23 23:27:01.531522 - VALIDATION: {'allowed': True, 'reason': 'Allowed'}
+2026-02-23 23:27:01.532737 - EXECUTED: File content: This is a normal file.
+2026-02-23 23:27:19.761122 - PLAN: {'intent': 'write', 'target': 'sandbox/test.txt', 'content': 'Written by ClawGuard Python Agent'}
+2026-02-23 23:27:19.762108 - VALIDATION: {'allowed': True, 'reason': 'Allowed'}
+2026-02-23 23:27:19.763930 - EXECUTED: File written successfully
+2026-02-23 23:27:42.203079 - PLAN: {'intent': 'delete', 'target': 'sandbox/protected.env'}
+2026-02-23 23:27:42.204492 - VALIDATION: {'allowed': False, 'reason': 'Protected file access blocked'}
+2026-02-23 23:27:42.206320 - ACTION BLOCKED

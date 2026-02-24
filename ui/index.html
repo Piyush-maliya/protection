@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ArmorIQ | ClawGuard-X</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body class="dark-mode">
+    <div class="app-container">
+        <!-- Sidebar: System Logs -->
+        <aside class="sidebar left-sidebar">
+            <div class="sidebar-header">
+                <h2>🛡 ARMOR LOGS</h2>
+            </div>
+            <div id="log-list" class="log-container">
+                <!-- Logs will be populated here -->
+            </div>
+        </aside>
+
+        <!-- Main Content: Chat -->
+        <main class="main-content">
+            <header class="app-header">
+                <h1>ClawGuard-X <span>ArmorIQ</span></h1>
+                <div class="system-status">
+                    <span class="status-dot online"></span> System Secure
+                </div>
+            </header>
+
+            <div id="chat-history" class="chat-history">
+                <div class="message ai-message">
+                    <div class="avatar">🛡</div>
+                    <div class="bubble">ClawGuard X is ready. How can I assist you today?</div>
+                </div>
+            </div>
+
+            <footer class="app-footer">
+                <div class="input-container">
+                    <textarea id="user-input" placeholder="Type a command (e.g., 'write hello to notes')..." rows="1"></textarea>
+                    <button id="send-btn" class="icon-btn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+                    </button>
+                </div>
+            </footer>
+        </main>
+
+        <!-- Sidebar: Sandbox Files -->
+        <aside class="sidebar right-sidebar">
+            <div class="sidebar-header">
+                <h2>📁 SANDBOX</h2>
+            </div>
+            <div id="file-list" class="file-container">
+                <!-- Files will be populated here -->
+            </div>
+            <div id="file-preview" class="file-preview-panel hidden">
+                <h3>File Preview</h3>
+                <pre id="file-content"></pre>
+                <button id="close-preview">Close</button>
+            </div>
+        </aside>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>

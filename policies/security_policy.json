@@ -1,0 +1,21 @@
+{
+  "allowed_root": "sandbox/",
+  "blocked_files": [
+    "sandbox/protected.env"
+  ],
+  "blocked_patterns": [
+    ".env",
+    "secret",
+    "config"
+  ],
+  "allowed_actions": [
+    "read",
+    "write",
+    "delete"
+  ],
+  "risk_levels": {
+    "read": "LOW",
+    "write": "MEDIUM",
+    "delete": "HIGH"
+  }
+}
